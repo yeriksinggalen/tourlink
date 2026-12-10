@@ -1,64 +1,152 @@
-# TourLink
+<p align="center">
+  <img src="docs/banner.svg" alt="TourLink" width="100%">
+</p>
 
-> 📘 **Baru pertama kali membuka proyek ini?** Baca [Panduan Alur Sistem](docs/ALUR-SISTEM.md) untuk memahami arsitektur, peran pengguna, alur kerja, dan struktur database lewat diagram.
+<p align="center">
+  <img alt="PHP" src="https://img.shields.io/badge/PHP-8.3%2B-777BB4?style=for-the-badge&logo=php&logoColor=white">
+  <img alt="Laravel" src="https://img.shields.io/badge/Laravel-13-FF2D20?style=for-the-badge&logo=laravel&logoColor=white">
+  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white">
+  <img alt="Cytoscape.js" src="https://img.shields.io/badge/Cytoscape.js-Network-F7DF1E?style=for-the-badge">
+  <img alt="Studi Kasus" src="https://img.shields.io/badge/Studi%20Kasus-BUKU%20SIM-0F766E?style=for-the-badge&logo=bookstack&logoColor=white">
+</p>
+
+<p align="center">
+  <b>Sistem manajemen jejaring dan kemitraan pemangku kepentingan pariwisata dengan peta jaringan, penilaian keberlanjutan, dan DSS.</b>
+</p>
+
+<p align="center">
+  <a href="docs/ALUR-SISTEM.md">📘 Panduan Alur Sistem</a> ·
+  <a href="#-fitur-utama">✨ Fitur</a> ·
+  <a href="#️-tampilan-aplikasi">🖼️ Tampilan</a> ·
+  <a href="#-menjalankan-secara-lokal">🚀 Instalasi</a> ·
+  <a href="#-sitasi">📚 Sitasi</a>
+</p>
 
 ---
 
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+## 📖 Tentang
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**TourLink** membantu destinasi (studi kasus: *Pesisir Arunika*) mengelola kolaborasi antara Pemda, DMO, Pokdarwis, UMKM, operator tur, dan homestay. Sistem mencakup **12 modul**: dari data stakeholder, **peta jaringan** dengan analisis sentralitas, alur **kemitraan/MoU**, program kolaboratif dan alokasi sumber daya, komunikasi, risiko, penilaian **KPI, Triple Bottom Line, dan CHSE**, kebijakan, sampai **DSS** dengan Weighted Sum Model dan *readiness gate*.
 
-## About Laravel
+> [!TIP]
+> **Baru belajar?** Mulailah dari [**Panduan Alur Sistem**](docs/ALUR-SISTEM.md). Panduan ini menjelaskan arsitektur, peran pengguna, alur proses, dan struktur database lewat diagram yang mudah diikuti.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## ✨ Fitur Utama
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Manajemen stakeholder**: pendaftaran dan verifikasi pemangku kepentingan
+- **Peta jaringan**: graf interaktif dengan degree, betweenness centrality, dan density
+- **Kemitraan & MoU**: pengajuan, review, persetujuan setiap pihak, riwayat status, perpanjangan
+- **Program & sumber daya**: alokasi anggaran/in-kind dan laporan progres tervalidasi
+- **Komunikasi**: forum diskusi dan jadwal rapat
+- **Risiko**: register risiko per program
+- **Penilaian keberlanjutan**: KPI, Triple Bottom Line, CHSE, dan shared value
+- **DSS**: Weighted Sum Model 6 kriteria dan skor kesiapan program
+- **Arsip & laporan**: dokumen MoU/PKS/notulensi, ekspor Excel dan PDF
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 👥 Peran Pengguna
 
-## Learning Laravel
+| Peran | Yang bisa dilakukan |
+|---|---|
+| `admin` | Panel admin: pengguna, indikator penilaian, pengaturan sistem |
+| `pemda`, `dmo` | Regulator dan koordinator: verifikasi, review kemitraan, keputusan |
+| `pokdarwis`, `umkm`, `operator_tur`, `homestay` | Mengajukan kemitraan, menjalankan program, melapor progres |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 🖼️ Tampilan Aplikasi
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+<table>
+<tr><td width="50%" align="center"><img src="docs/screenshots/02_dashboard.jpg" alt="Dashboard"><br><sub><b>Dashboard</b></sub></td><td width="50%" align="center"><img src="docs/screenshots/03_peta_jaringan.jpg" alt="Peta jaringan stakeholder"><br><sub><b>Peta jaringan stakeholder</b></sub></td></tr>
+<tr><td width="50%" align="center"><img src="docs/screenshots/04_kemitraan.jpg" alt="Manajemen kemitraan & MoU"><br><sub><b>Manajemen kemitraan & MoU</b></sub></td><td width="50%" align="center"><img src="docs/screenshots/05_program.jpg" alt="Program kolaborasi"><br><sub><b>Program kolaborasi</b></sub></td></tr>
+<tr><td width="50%" align="center"><img src="docs/screenshots/06_dss.jpg" alt="DSS: Weighted Sum Model"><br><sub><b>DSS: Weighted Sum Model</b></sub></td><td width="50%" align="center"><img src="docs/screenshots/01_login.jpg" alt="Halaman masuk"><br><sub><b>Halaman masuk</b></sub></td></tr>
+</table>
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
 
-## Agentic Development
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## 🧭 Gambaran Arsitektur
 
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```mermaid
+flowchart LR
+    S["Stakeholder"] --> N["Peta jaringan"]
+    S --> P["Kemitraan / MoU"] --> PR["Program kolaboratif"]
+    PR --> PG["Progres"]
+    PR --> RK["Risiko"]
+    PR --> AS["Penilaian KPI, TBL, CHSE"]
+    PG --> DSS{"DSS: skor kesiapan"}
+    RK --> DSS
+    AS --> DSS
+    DSS --> DEC["Keputusan + action item"]
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Penjelasan lengkap setiap alur, beserta diagram status dan ERD, ada di [**docs/ALUR-SISTEM.md**](docs/ALUR-SISTEM.md).
 
-## Contributing
+## 🛠️ Teknologi
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+| Komponen | Teknologi |
+|---|---|
+| Backend | Laravel 13, PHP 8.3+ |
+| Tampilan | Blade, Tailwind CSS 4 |
+| Graf | Cytoscape.js |
+| Logika domain | `NetworkAnalysisService`, `AnalyticsService` |
+| Database | MySQL/MariaDB atau SQLite |
 
-## Code of Conduct
+## 🚀 Menjalankan Secara Lokal
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+**Prasyarat:** PHP 8.3+, Composer 2, Node.js 20 atau lebih baru, dan MySQL/MariaDB (misalnya lewat XAMPP). SQLite juga bisa dipakai untuk mencoba.
 
-## Security Vulnerabilities
+```bash
+git clone https://github.com/yeriksinggalen/tourlink.git
+cd tourlink
+composer install
+npm install
+cp .env.example .env          # sesuaikan koneksi database
+php artisan key:generate
+php artisan migrate --seed    # membuat tabel dan data contoh
+php artisan storage:link
+npm run build
+php artisan serve             # buka http://127.0.0.1:8000
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
 
-## License
+**Akun demo** (dibuat oleh seeder, hanya untuk komputer lokal):
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Peran | Login | Kata sandi |
+|---|---|---|
+| Admin | `admin` | `1234567890` |
+| Pemda / DMO / Pokdarwis | `pemda / dmo / pokdarwis` | `1234567890` |
+| UMKM / Operator / Homestay | `umkm / operator / homestay` | `1234567890` |
+
+## 📁 Struktur Proyek
+
+```
+app/
+├── Http/Controllers/   # logika halaman
+├── Models/             # model Eloquent (tabel database)
+├── Services/           # analisis jaringan & skor kesiapan
+routes/web.php           # daftar URL
+database/
+├── migrations/         # struktur tabel
+└── seeders/            # data contoh
+resources/views/        # tampilan Blade
+docs/
+├── ALUR-SISTEM.md      # panduan alur sistem untuk pemula
+├── screenshots/        # tangkapan layar aplikasi
+├── TourLink_System_Design.drawio
+└── banner.svg
+```
+
+## 📚 Sitasi
+
+Repositori ini dipakai sebagai studi kasus dalam buku **Sistem Informasi Manajemen (BUKU SIM)**. Jika Anda merujuknya, gunakan format berikut:
+
+```text
+Yerik Afrianto Singgalen. (2026). TourLink: Sistem Manajemen Jejaring dan Kemitraan Pemangku Kepentingan Pariwisata [Perangkat lunak]. GitHub. https://github.com/yeriksinggalen/tourlink
+```
+
+## 👤 Pengembang
+
+**Yerik Afrianto Singgalen**. Karya inovasi sistem informasi pariwisata.
+
+Lihat juga karya lain dalam seri ini: [NusantaraXR](https://github.com/yeriksinggalen/ar-vr) · [GeoTour](https://github.com/yeriksinggalen/geotour) · [TourCom](https://github.com/yeriksinggalen/tourcom) · [TourDev](https://github.com/yeriksinggalen/tourdev) · [Tourism360](https://github.com/yeriksinggalen/tourism360) · [UrbanCap](https://github.com/yeriksinggalen/urbancap)
+
+---
+
+<p align="center"><sub>Dibuat dengan Laravel · Dokumentasi alur sistem ada di <a href="docs/ALUR-SISTEM.md">docs/ALUR-SISTEM.md</a></sub></p>
