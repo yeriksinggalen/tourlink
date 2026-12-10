@@ -1,0 +1,188 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+:root {
+    --tl-navy: #0f2942;
+    --tl-teal: #0d9488;
+    --tl-teal-soft: #ccfbf1;
+    --tl-amber: #d97706;
+    --tl-bg: #f4f7fb;
+    --tl-sidebar-width: 270px;
+}
+
+body {
+    background-color: var(--tl-bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #1e293b;
+}
+
+.tl-sidebar {
+    width: var(--tl-sidebar-width);
+    min-height: 100vh;
+    background: linear-gradient(180deg, #0b1f33 0%, #0f2942 65%, #123654 100%);
+    color: #e2e8f0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1030;
+    overflow-y: auto;
+    transition: transform 0.2s ease;
+}
+
+.tl-main {
+    margin-left: var(--tl-sidebar-width);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+@media (max-width: 991.98px) {
+    .tl-sidebar {
+        transform: translateX(-100%);
+    }
+    .tl-sidebar.show {
+        transform: translateX(0);
+    }
+    .tl-main {
+        margin-left: 0;
+    }
+}
+
+.tl-sidebar .nav-link {
+    color: rgba(226, 232, 240, 0.82);
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.15rem;
+}
+
+.tl-sidebar .nav-link:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.tl-sidebar .nav-link.active {
+    color: #ffffff;
+    background: linear-gradient(90deg, #0d9488 0%, #0f766e 100%);
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(13, 148, 136, 0.35);
+}
+
+.tl-sidebar-section {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(148, 163, 184, 0.8);
+    padding: 0.75rem 0.75rem 0.25rem;
+    font-weight: 700;
+}
+
+.tl-topbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.tl-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    background-color: #ffffff;
+}
+
+.tl-kpi-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    background: #ffffff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tl-kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(15, 41, 66, 0.08);
+}
+
+.tl-kpi-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 0.65rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+.tl-cy-container {
+    width: 100%;
+    height: 520px;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    background: radial-gradient(circle at top right, #f0fdfa 0%, #f8fafc 60%);
+}
+
+.table > :not(caption) > * > * {
+    vertical-align: middle;
+}
+
+.badge-soft-success { background-color: #dcfce7; color: #166534; }
+.badge-soft-warning { background-color: #fef3c7; color: #92400e; }
+.badge-soft-danger  { background-color: #fee2e2; color: #991b1b; }
+.badge-soft-info    { background-color: #e0f2fe; color: #075985; }
+.badge-soft-primary { background-color: #dbeafe; color: #1e40af; }
+.badge-soft-secondary { background-color: #f1f5f9; color: #475569; }
+
+.tl-hero-banner {
+    position: relative;
+    border-radius: 0.9rem;
+    overflow: hidden;
+    min-height: 210px;
+    background-size: cover;
+    background-position: center;
+    color: #ffffff;
+}
+
+.tl-hero-overlay {
+    background: linear-gradient(95deg, rgba(11, 31, 51, 0.88) 0%, rgba(15, 41, 66, 0.68) 55%, rgba(13, 148, 136, 0.35) 100%);
+    min-height: 210px;
+}
+
+.tl-photo-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 0.85rem;
+    overflow: hidden;
+    background: #ffffff;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.tl-photo-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(15, 41, 66, 0.1);
+}
+
+.tl-photo-thumb {
+    width: 100%;
+    height: 165px;
+    object-fit: cover;
+    display: block;
+}
+
+.tl-avatar-img {
+    width: 44px;
+    height: 44px;
+    border-radius: 0.55rem;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.btn-xs {
+    padding: 0.15rem 0.45rem;
+    font-size: 0.75rem;
+    line-height: 1.3;
+    border-radius: 0.3rem;
+}
+
